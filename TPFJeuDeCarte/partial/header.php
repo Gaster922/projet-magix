@@ -2,6 +2,8 @@
 <html lang="fr">
     <head>
         <link href="css/global.css" rel="stylesheet" />
+		<script src="js/index.js"></script>
+		<script src="js/chatStyle.js"></script>
 		<title>Jeu De Cartes</title>
 		<meta charset="utf-8" />
     </head>
@@ -13,11 +15,11 @@
 				<div class="username-section">
 					salut, <?= $data["firstName"] ?> !
 					<?php
-						if ($data["isLoggedIn"]) {
+						//if ($data["isLoggedIn"]) {
 							?>
-							[<a href="?logout=true">Déconnexion</a>]
+							<a href="?logout=true">Déconnexion</a>
 							<?php
-						}			
+						//}			
 					?>
 				</div>
 				<div class="clear"></div>
@@ -30,6 +32,7 @@
 							if ($data["isLoggedIn"]) {
 								?>
 									<!-- ajouter la page menu de jeu -->
+									 <a href="index.php">
 								<?php
 							}			
 							else {

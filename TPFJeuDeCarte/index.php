@@ -12,8 +12,27 @@
 	<!--  
     
         ajout des different lien vers les pages comme changer son decks, chercher un match, match contre IA, et ajouter le gameChat
-    
+		onload="applyStyles(this)"
     -->
+
+	<iframe style="width:700px;height:562px;" onload="applyStyles(this)"
+        src="https://magix.apps-de-cours.com/server/chat/<?=$_SESSION["key"]?>/large">
+	</iframe>
+
+	<?php //echo var_dump($_SESSION["key"]) ?>
+
+
+	
+    <button id="showIframeBtn">Changer Deck</button>
+
+    <div id="changerDeck">
+		<iframe 
+			src="https://magix.apps-de-cours.com/server/deck/<?=$_SESSION["key"]?>">
+		</iframe>
+	</div>
+
+
+		
 
 <?php
 	require_once("partial/footer.php");

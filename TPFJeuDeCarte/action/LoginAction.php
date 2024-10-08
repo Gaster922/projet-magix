@@ -11,18 +11,34 @@
 		protected function executeAction() {
 			$hasConnectionError = false;
 
-			if (isset($_POST["username"])) {
-				$user = UserDAO::authenticate($_POST["username"], $_POST["pwd"]);
+			if (isset($_POST["username"]) && isset($_POST["pwd"])) {
+				$data = [];
+				$data["username"] = $_POST["username"];
+				$data["password"] = $_POST["pwd"];
 
-				if (!empty($user)) {
-					$_SESSION["visibility"] = $user["visibility"];
-					$_SESSION["firstName"] = $user["first_name"];
-					header("location:home.php");
-					exit;
-				}
-				else {
+				$result = parent::callAPI("signin", $data);
+
+				if ($result == "INVALID_USERNAME_PASSWORD") {
 					$hasConnectionError = true;
 				}
+				else {
+					// Pour voir les informations retournées : var_dump($result);exit;
+					$key = $result->key;
+
+					if(empty($_SESSION["key"])) {
+						$_SESSION["key"] = $key;
+					}
+					//$_SESSION["username"] = $key;
+					header("location:index.php");
+					exit;
+					
+				}
+
+				
+
+				// else {
+				// 	$hasConnectionError = true;
+				// }
 			}
 
 			return compact("hasConnectionError");
