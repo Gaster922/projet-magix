@@ -24,3 +24,23 @@
     display: none;
     margin-top: 20px;
 }
+
+#field {
+	width: 1920px;
+	height: 1080px;
+	background-position: center;
+	background-image: url('../images/ideeInGameBackground.jpg');
+	background-repeat: no-repeat;
+	background-size: cover;
+}
+
+#ennemy-HUD{
+	width: 100%;
+	height: 100px;
+	background-color: rgba(128, 128, 128, 0.9) 
+}
+
+#ennemy-HUD , #myHud , div{
+
+}
+

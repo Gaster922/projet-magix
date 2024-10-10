@@ -4,8 +4,6 @@
     <head>
         <link href="css/global.css" rel="stylesheet" />
 		<script src="js/logout.js"></script>
-		<script src="js/index.js"></script>
-		<script src="js/chatStyle.js"></script>
 		<title>Jeu De Cartes</title>
 		<meta charset="utf-8" />
     </head>
@@ -34,6 +32,16 @@
 							?>
 								<li><a href="login.php">Se connecter</a></li>
 							<?php
+							if (!empty($_SESSION["key"])) {
+								?>
+									<li id = "online" type="PVP"  name ="PVP" >
+										<a href="index.php?type=PVP">Chercher un Match</a>
+									</li>
+									<li id = "IA" type ="TRAINING" name ="TRAINING" >
+										<a href="index.php?type=TRAINING">Entrainement contre IA</a>
+									</li>
+								<?php
+							}
 							
 						?>
 					</ul>

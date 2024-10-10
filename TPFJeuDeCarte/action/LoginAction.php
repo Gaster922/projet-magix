@@ -34,7 +34,7 @@
 					
 				}
 
-				var_dump($_SESSION["key"]);
+				//var_dump($_SESSION["key"]);
 
 				
 

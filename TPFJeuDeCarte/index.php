@@ -6,6 +6,9 @@
 
 	require_once("partial/header.php");
 ?>
+	<script src="js/index.js"></script>
+	<!--<script src="js/logout.js"></script>
+	<script src="js/chatStyle.js"></script> -->
 
 	<h1>Acceuil Jeu de Carte</h1>
 	

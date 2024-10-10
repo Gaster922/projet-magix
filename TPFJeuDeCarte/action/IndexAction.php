@@ -8,8 +8,30 @@
 		}
 
 		protected function executeAction() {
-			//var_dump($_SESSION["key"]);
+			$hasConnectionError = false;
 
-			return [];
+			if (isset($_GET['type'])) {
+                $data = [];
+                $data["key"] = $_SESSION["key"];
+                $data["type"] = $_GET['type'];
+                //var_dump($data);
+                if ($_GET['type'] == "PVP") {
+                    $result = parent::callAPI("games/auto-match", $data);
+                    header("location:game.php");
+                    exit;
+
+                } elseif ($_GET['type'] == "TRAINING") {
+                    $result = parent::callAPI("games/auto-match", $data);
+                    header("location:game.php");
+                   	exit;
+                }else{
+                    $hasConnectionError = true;
+                }
+                
+
+                
+            }
+
+			return compact("hasConnectionError");
 		}
 	}	

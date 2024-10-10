@@ -12,7 +12,8 @@
 
             if(!empty($_SESSION["key"])) {
                 // $_SESSION["key"] = $key;
-				$data = $_SESSION["key"];
+				$data = [];
+				$data["key"] = $_SESSION["key"];
 
                 $result = parent::callAPI("signout", $data);
 				var_dump($result);

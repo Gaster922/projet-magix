@@ -1,0 +1,6 @@
+- Cours 1 : connexion/déconnexion, faire afficher le chat dans la page lobby, travailler sur l'interface
+- Cours 2 : Afficher/cacher la page pour modifier le deck, rentrer dans une partie PVP et TRAINING, raffiner l'interface
+- Cours 3 : Commencer à faire afficher des informations dans une partie (poins de vie, cartes, etc.)
+- Cours 4 : Terminer la page de la partie (être en mesure de jouer une carte, etc.)
+- Cours 5 : Travailler sur la page avec la base de données
+- Cours 6 : Raffinement et tests
