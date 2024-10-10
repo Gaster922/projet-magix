@@ -1,7 +1,9 @@
+
 <!DOCTYPE html>
 <html lang="fr">
     <head>
         <link href="css/global.css" rel="stylesheet" />
+		<script src="js/logout.js"></script>
 		<script src="js/index.js"></script>
 		<script src="js/chatStyle.js"></script>
 		<title>Jeu De Cartes</title>
@@ -15,31 +17,24 @@
 				<div class="username-section">
 					salut, <?= $data["firstName"] ?> !
 					<?php
-						//if ($data["isLoggedIn"]) {
+						if (!empty($_SESSION["key"])) {
 							?>
-							<a href="?logout=true">Déconnexion</a>
+								<button id="logoutButton">Déconnexion</button>
 							<?php
-						//}			
+						}			
 					?>
 				</div>
 				<div class="clear"></div>
 				
 				<div class="menu">
 					<ul>
-						<li><a href="index.php">Accueil</a></li>
 
 						<?php
-							if ($data["isLoggedIn"]) {
-								?>
-									<!-- ajouter la page menu de jeu -->
-									 <a href="index.php">
-								<?php
-							}			
-							else {
-								?>
+							
+							?>
 								<li><a href="login.php">Se connecter</a></li>
-								<?php
-							}
+							<?php
+							
 						?>
 					</ul>
 				</div>

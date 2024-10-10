@@ -34,6 +34,8 @@
 					
 				}
 
+				var_dump($_SESSION["key"]);
+
 				
 
 				// else {
