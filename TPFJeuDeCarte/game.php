@@ -36,30 +36,41 @@
 
     </div>
 
-    <div id=myInfo>
+    
 
-        <div class=info>
-            <div class=name></div>
-            <div class=classe></div>
-        </div>
+       
 
-        <div class=myHand>
+        <div id="myInfo">
 
-        </div>
+            <div class=info>
+                <div class=name></div>
 
-        <div id="info-right">
-            <div class=hpAndMan>
-                <div class=hp></div>
-                <div class=mana></div>
+                <div class=classe></div>
+
+                <div class=hpAndMan>
+                    <div class=hp></div>
+                    <div class=mana></div>
+                </div>
             </div>
 
-            <div id=nbrCarte></div>
+            <div class=myHand>
+            </div>
+
+            <div id="info-right">
+            
+                <div id=nbrCarte></div>
+                <button id="next-turn">Finir le tour</button>
+                <button id="surrender">Abandonner</button>
+                <button id="power">Hero Power</button>
+
+
+
+            </div>
+
+            <!-- <div id=message></div> -->
 
         </div>
 
-        <div id=message></div>
-
-    </div>
 
 
     <div id="Turn"></div>

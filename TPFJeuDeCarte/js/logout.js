@@ -12,7 +12,6 @@ const Logout = () => {
         console.log(data);
         
     })
-    window.location.href = "?logout=true";
-    //window.location.href = "login.php";
+    window.location.href = "login.php";
     
 }

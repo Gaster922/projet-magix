@@ -11,6 +11,9 @@
             
             $data = [];
             $data["key"] = $_SESSION["key"];
+            
+
+            
             $result = parent::callAPI("games/state", $data);
 
 

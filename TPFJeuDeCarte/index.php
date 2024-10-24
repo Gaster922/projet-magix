@@ -22,7 +22,7 @@
         src="https://magix.apps-de-cours.com/server/chat/<?=$_SESSION["key"]?>/large">
 	</iframe>
 
-	<?php echo var_dump($_SESSION["key"]) ?>
+	
 
 
 	
@@ -34,6 +34,15 @@
 		</iframe>
 	</div>
 
+
+	<div class="carte">
+		<p class="cout">2</p>
+		<p class="effet">adhajhdjkahd</p>
+		<div class="infoCarte">
+			<p class="cartePv"> 1</p>
+			<p class="carteAttack"> 1</p>
+		</div>
+	</div>
 
 		
 

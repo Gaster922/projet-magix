@@ -13,7 +13,6 @@
 					<h2>Jeu De Cartes</h2>
 				</div>
 				<div class="username-section">
-					salut, <?= $data["firstName"] ?> !
 					<?php
 						if (!empty($_SESSION["key"])) {
 							?>

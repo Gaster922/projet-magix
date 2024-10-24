@@ -2,7 +2,7 @@
 	margin:0;
 	padding:0;
 	font-family: "Expose";
-	color: black;
+	/* color: black; */
 	/* size: 20px; */
 }
 
@@ -75,13 +75,24 @@
 	background-size: cover;
 }
 
-#ennemy-HUD , #myInfo {
+#ennemy-HUD{
 	display: flex;
 	justify-content: space-around;
 	width: 100%;
 	height: 100px;
 	background-color: rgba(128, 128, 128, 0.9) 
 }
+
+
+#myInfo{
+	display: flex;
+	justify-content: space-around;
+	width: auto;
+	height: auto;
+	background-color: rgba(128, 128, 128, 0.9) 
+}
+
+
 
 #battle {
 	/* display: flex; */
@@ -104,19 +115,35 @@
 .carte {
 	background-color: #ffff;
 	border: 1px solid #ccc;
-	padding: 10px;
+	/* padding: 10px; */
 	margin: 5px;
 	border-radius: 8px;
-	text-align: center;
-	width: 100px;
-	height: 150px;
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	background-image: url('../images/Akechi.png'); 
+	width: 115px;
+	height: 160px;
+
+	background-image: url('../images/Cartes/carte-1.png');
 	background-repeat: no-repeat;
-	background-size: cover;
+	background-size:cover;
 }
+
+.carte .cout{
+	font-family:Arial, Helvetica, serif;
+	font-size: 20px;
+	color: white;
+	margin-right: 20px;
+}
+
+.carte .effet{
+	font-family:Arial, Helvetica, sans-serif;
+	margin-top: 100px;
+	font-size: 10px;
+}
+
+.carte .infoCarte{
+	display: flex;
+	color: white;
+}
+
 
 #Turn {
 	color: white;

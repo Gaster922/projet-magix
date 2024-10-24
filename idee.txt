@@ -1,0 +1,5 @@
+remplacer le backround du login et le mettre dans le lobby
+pour le chat faire comme une appli dans le telephone quand on clique dessus sa fait le chat display=block
+faire un loading comme dans persona avec la tete du perso avant de lancer un combat
+
+regarder canevas pour les cartes

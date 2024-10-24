@@ -18,20 +18,12 @@
                 $result = parent::callAPI("signout", $data);
 				var_dump($result);
 
-				if ($result == "SIGNED_OUT") {
-					var_dump($result);
-					header("location:login.php");
-					exit;
-				}
-				else if ($result == "INVALID_USERNAME_PASSWORD") {
-					// Pour voir les informations retournées : var_dump($result);exit;
-					//je sais pas quoi mettre
-					var_dump($result);
-					
-				}
-
-				return compact("result");
-
+				var_dump($result);
+				session_destroy();
+				session_start();
+				exit;
+				
+				return[];
             }
 
 			//return compact("hasConnectionError");
