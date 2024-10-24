@@ -7,10 +7,18 @@
 	require_once("partial/header.php");
 ?>
 
+	<video autoplay muted loop id="myVideo">
+		<source src="background/backgroundLogin.mp4" type="video/mp4">
+	</video>
+
 	<div class="login-background">
+		<?php echo var_dump($_SESSION["key"]) ?>
+
+		
 
 		<div class="login-form-frame">
 			<h1>Connexion :</h1>
+
 			<form action="login.php" method="post">
 				<?php 
 					if ($data["hasConnectionError"]) {
@@ -21,6 +29,7 @@
 						
 					}
 				?>
+
 
 				<div class="form-label">
 					<label for="username">Nom d'usager : </label>

@@ -34,7 +34,6 @@
 
             }
 
-
-			return compact("hasConnectionError");
+			//return compact("hasConnectionError");
 		}
 	}

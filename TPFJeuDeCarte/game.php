@@ -13,7 +13,7 @@
 <div id=field>
     <div id=ennemy-HUD> 
 
-        <div id=ennemy-hand></div>
+        <!-- <div id=ennemy-hand></div> -->
 
         <div class=info>
             <div class=name></div>
@@ -47,16 +47,22 @@
 
         </div>
 
-        <div class=hpAndMan>
-            <div class=hp></div>
-            <div class=mana></div>
-        </div>
+        <div id="info-right">
+            <div class=hpAndMan>
+                <div class=hp></div>
+                <div class=mana></div>
+            </div>
 
-        <div id=nbrCarte></div>
+            <div id=nbrCarte></div>
+
+        </div>
 
         <div id=message></div>
 
     </div>
+
+
+    <div id="Turn"></div>
 
 </div>
 

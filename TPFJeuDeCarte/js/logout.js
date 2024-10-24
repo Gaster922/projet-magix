@@ -4,7 +4,6 @@ window.addEventListener("load", () => {
     
 });
 
-
 const Logout = () => {
 
     fetch("logout.php", {})
@@ -14,7 +13,6 @@ const Logout = () => {
         
     })
     window.location.href = "?logout=true";
-    window.location.href = "login.php";
-    console.log("test");
+    //window.location.href = "login.php";
     
 }
