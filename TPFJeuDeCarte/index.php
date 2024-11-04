@@ -10,41 +10,66 @@
 	<!--<script src="js/logout.js"></script>
 	<script src="js/chatStyle.js"></script> -->
 
-	<h1>Acceuil Jeu de Carte</h1>
-	
-	<!--  
-    
-        ajout des different lien vers les pages comme changer son decks, chercher un match, match contre IA, et ajouter le gameChat
-		onload="applyStyles(this)"
-    -->
 
-	<iframe style="width:700px;height:562px;" onload="applyStyles(this)"
-        src="https://magix.apps-de-cours.com/server/chat/<?=$_SESSION["key"]?>/large">
-	</iframe>
+	<!-- <div class="loading-screen">
+		<img src="./images/loading/loading.png" alt="">
+	</div> -->
 
-	
+	<video autoplay muted loop id="myVideo">
+		<source src="background/backgroundLogin.mp4" type="video/mp4">
+	</video>
 
+	<div class="index-form-frame">
 
-	
-    <button id="showIframeBtn">Changer Deck</button>
+		<h1>Acceuil Jeu de Carte</h1>
 
-    <div id="changerDeck">
-		<iframe 
-			src="https://magix.apps-de-cours.com/server/deck/<?=$_SESSION["key"]?>">
-		</iframe>
-	</div>
-
-
-	<div class="carte">
-		<p class="cout">2</p>
-		<p class="effet">adhajhdjkahd</p>
-		<div class="infoCarte">
-			<p class="cartePv"> 1</p>
-			<p class="carteAttack"> 1</p>
+		<div class="option">
+			<div id="chat">
+				<p>chat</p>
+			</div>
 		</div>
-	</div>
-
 		
+		
+		<!--  
+		
+			ajout des different lien vers les pages comme changer son decks, chercher un match, match contre IA, et ajouter le gameChat
+			onload="applyStyles(this)"
+		-->
+
+		<div class="phone">
+			<div class="chat-container">
+				<iframe style="width:475px;height:562px;" onload="applyStyles(this)"
+					src="https://magix.apps-de-cours.com/server/chat/<?=$_SESSION["key"]?>/large">
+				</iframe>
+			</div>
+		</div>
+		
+
+		<button id="showIframeBtn">Changer Deck</button>
+
+		<div id="changerDeck">
+			<iframe 
+				src="https://magix.apps-de-cours.com/server/deck/<?=$_SESSION["key"]?>">
+			</iframe>
+		</div>
+
+		<!-- <div id="next-turn">
+			<p>Finir le tour</p>
+		</div> -->
+
+
+
+		<!-- <div class="carte">
+			<p class="cout">2</p>
+			<p class="effet">adhajhdjkahd</p>
+			<div class="infoCarte">
+				<p class="cartePv"> 10</p>
+				<p>/</p>
+				<p class="carteAttack"> 19</p>
+			</div>
+		</div> -->
+
+	</div>
 
 <?php
 	require_once("partial/footer.php");

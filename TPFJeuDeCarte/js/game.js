@@ -1,3 +1,5 @@
+let carteUID = null;
+
 const createNewCard = (data, div) => {
     const board = document.querySelector(div);
     
@@ -10,32 +12,84 @@ const createNewCard = (data, div) => {
         carteDiv.style.backgroundImage = 'url('+image+')';
 
         const cout = document.createElement("p");
-        cout.classList.add("effet");
+        cout.classList.add("cout");
         cout.textContent = card.cost;
         carteDiv.appendChild(cout);
 
-        carteDiv.onclick = () => {
-            jouerCarte("PLAY", card.uid);
+        const effet = document.createElement("p");
+        effet.classList.add("effet");
+        effet.textContent = card.mechanics.join(", ");
+        carteDiv.appendChild(effet);
+
+        const infoCarte = document.createElement("div");
+        infoCarte.classList.add("infoCarte");
+
+        // Ajouter les PV
+        const cartePv = document.createElement("p");
+        cartePv.classList.add("cartePv");
+        cartePv.textContent = card.hp;
+        infoCarte.appendChild(cartePv);
+
+        // Ajouter le séparateur "/"
+        const separateur = document.createElement("p");
+        separateur.textContent = "/";
+        infoCarte.appendChild(separateur);
+
+        // Ajouter l'attaque
+        const carteAttack = document.createElement("p");
+        carteAttack.classList.add("carteAttack");
+        carteAttack.textContent = card.atk;
+        infoCarte.appendChild(carteAttack);
+
+        // Ajouter le conteneur d'informations à la carte
+        carteDiv.appendChild(infoCarte);
+
+
+        if(board == document.querySelector(".myHand")) {
+            carteDiv.onclick = () => {
+                jouerCarte("PLAY", card.uid);
+            } 
         } 
+        else if(board == document.querySelector("#myBoard")) { //selectioner la carte qui vas attaquer
+            carteDiv.onclick = () => {
+                document.querySelectorAll("#myBoard .carte").forEach(c => c.classList.remove("selected"));
+
+                carteDiv.classList.add("selected");
+                carteUID = card.uid;
+            };
+        } 
+        else if(board == document.querySelector("#ennemy-board")) { //selectioner la carte qui vas ce faire attaquer
+            carteDiv.onclick = () => {
+                if(carteUID != null){
+                    console.log(card.uid);
+                    attackCarte("ATTACK", carteUID, card.uid);
+                    carteUID = null
+                    document.querySelectorAll("#myBoard .carte").forEach(c => c.classList.remove("selected"));
+                }
+            }; 
+        }
 
         board.appendChild(carteDiv);
     });
 
-}
+};
 
-const createCardMyHand = (data, div) => {
-    const hand = document.querySelector(div);
+
+
+
+// const createCardMyHand = (data, div) => {
+//     const hand = document.querySelector(div);
     
-    hand.innerHTML = '';
+//     hand.innerHTML = '';
     
-    data.forEach(card => {
-        const carteDiv = document.createElement("div");
-        carteDiv.classList.add("carte");
+//     data.forEach(card => {
+//         const carteDiv = document.createElement("div");
+//         carteDiv.classList.add("carte");
 
-        hand.appendChild(carteDiv);
-    });
+//         hand.appendChild(carteDiv);
+//     });
 
-} 
+// } 
 
 const updateEnnemyInfo = (data) => {
     //document.querySelector("#ennemy-HUD .name").textContent = data.username;
@@ -53,12 +107,29 @@ const updateMyInfo = (data) => {
     document.querySelector("#myInfo .name").textContent = data.username;
     document.querySelector("#myInfo .classe").textContent = data.heroClass;
 
-    document.querySelector("#myInfo .hp").textContent = data.hp;
-    document.querySelector("#myInfo .mana").textContent = data.mp;
+    document.querySelector("#myInfo .point-hp").textContent = data.hp;
+    document.querySelector("#myInfo .point-mana").textContent = data.mp;
 
-    document.getElementById("nbrCarte").textContent = 'carte en main : ' + (data.hand).size;
+    document.querySelector("#myInfo .bar-hp").style.width = (data.hp / data.maxHp) * 100 + '%';
+    document.querySelector("#myInfo .bar-mana").style.width = (data.mp / data.maxMp) * 100 + '%';
+
+    document.getElementById("nbrCarte").textContent = 'carte en main : ' + data.hand.lenght;
     //document.getElementById("message").textContent = data.welcomeText;
 
+}
+
+const loadingImg = () =>{
+    const laodingImage = document.querySelector(".loading-screen img");
+    let rotation = 0;
+    setInterval(() => {
+        rotation += 60;
+        laodingImage.style.transition = 'transform 1s linear';
+        laodingImage.style.transform = 'rotateY('+rotation+' deg)';
+
+        setTimeout(() => {
+            laodingImage.style.transition = "none";
+        }, 1000)
+    },2000);
 }
 
 const state = () => {
@@ -68,7 +139,9 @@ const state = () => {
     .then(response => response.json())
     .then(data => {
         console.log(data); // contient les cartes/état du jeu.
+        const laodingScreen = document.querySelector('.loading-screen')
         if(data != "WAITING") {
+            laodingScreen.style.display = "none";
             updateEnnemyInfo(data.opponent);
             updateMyInfo(data)
             createNewCard(data.opponent.board, '#ennemy-board');
@@ -79,7 +152,7 @@ const state = () => {
             
             document.getElementById('Turn').textContent = 'ton tour : ' + data.yourTurn;
         }
-
+        
 
     setTimeout(state, 1000); // Attendre 1 seconde avant de relancer l’appel
     })
@@ -99,7 +172,7 @@ const Gameaction = (action) => {
        })
 }
 
-const jouerCarte = (action, uid) => {
+const jouerCarte = (action, uid,) => {
     console.log(uid)
     let form = new FormData();
     form.append("type", action)
@@ -112,11 +185,29 @@ const jouerCarte = (action, uid) => {
        .then(data => {
            console.log(data); 
        })
+}
 
-    
+const attackCarte = (action, uid, targetuid) => {
+    console.log(uid)
+    let form = new FormData();
+    form.append("type", action);
+    form.append("uid", uid);
+    form.append("targetuid", targetuid);
+
+    fetch("action.php", {   
+        method : "POST",        
+        body: form
+       })
+       .then(response => response.json())
+       .then(data => {
+           console.log(data); 
+       })
 }
 
 window.addEventListener("load", () => {
+
+    // fair ene sorte que quand la partie ce lance arreter le setInterval et mettre display none
+    loadingImg();
     setTimeout(state, 1000); // Appel initial (attendre 1 seconde)
 
     document.getElementById("next-turn").onclick = () =>{
@@ -131,6 +222,15 @@ window.addEventListener("load", () => {
         Gameaction("HERO_POWER")
     }
 
-    
+
+    //selectioner l'ennemie pour l'attaquer
+    document.querySelector("#ennemy-HUD .profile-img").onclick = () => {
+        if(carteUID != null){
+            //console.log();
+            attackCarte("ATTACK", carteUID, 0);
+            carteUID = null
+            document.querySelectorAll("#myBoard .carte").forEach(c => c.classList.remove("selected"));
+        }
+    }; 
 
 });

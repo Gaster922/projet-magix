@@ -9,11 +9,19 @@
 
 <script src="js/game.js"></script>
 
+<!-- <div class="loading-screen"></div> -->
+
+<div class="loading-screen">
+		<img src="./images/loading/loading.png" alt="">
+</div>
 
 <div id=field>
+
     <div id=ennemy-HUD> 
 
         <!-- <div id=ennemy-hand></div> -->
+
+        <div class="profile-img"></div>
 
         <div class=info>
             <div class=name></div>
@@ -38,38 +46,55 @@
 
     
 
-       
+    <div id="myInfo">
 
-        <div id="myInfo">
+        <div class=info>
+            <div class=name></div>
 
-            <div class=info>
-                <div class=name></div>
+            <div class=classe></div>
 
-                <div class=classe></div>
+            <div class=hpAndMan>
 
-                <div class=hpAndMan>
-                    <div class=hp></div>
-                    <div class=mana></div>
+                <div class="point-hp"></div>
+
+                <div class="point-mana"></div>
+                    
+                <div class="bar-hp-contain">
+                    <div class="bar-hp"></div>
                 </div>
-            </div>
-
-            <div class=myHand>
-            </div>
-
-            <div id="info-right">
             
-                <div id=nbrCarte></div>
-                <button id="next-turn">Finir le tour</button>
-                <button id="surrender">Abandonner</button>
-                <button id="power">Hero Power</button>
+                <div class="bar-mana-contain">
+                    <div class="bar-mana"></div>
+                </div>
 
-
-
+                
             </div>
+        </div>
 
-            <!-- <div id=message></div> -->
+        <div class=myHand>
+        </div>
+
+        <div id="info-right">
+        
+            <div id=nbrCarte></div>
+            <!-- <div id="next-turn">Finir le tour</div> -->
+            <div id="next-turn">
+                <p>Finir le tour</p>
+            </div>
+            <!-- <div id="surrender">Abandonner</div> -->
+            <div id="surrender">
+                <p>Abandonner</p>
+            </div>
+            <!-- <div id="power">Hero Power</div> -->
+            <div id="power">
+                <p>Hero Power</p>
+            </div>
 
         </div>
+
+        <!-- <div id=message></div> -->
+
+    </div>
 
 
 
