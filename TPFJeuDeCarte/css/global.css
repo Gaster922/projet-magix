@@ -22,9 +22,9 @@ body{
 	height: 100vh;
 }
 
-/* .header{
+.header{
 	display: none;
-} */
+}
 
 /* .header{
 	position: fixed;
@@ -42,8 +42,10 @@ body{
 	position:fixed;
 	/* right: 0;
 	bottom: 0; */
-	min-width: 100%;
-	min-height: 100%;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+
   }
 
 .login-form-frame {
@@ -78,18 +80,46 @@ body{
 }
 
 .index-form-frame{
+	width: 100%;
+	height: 100%;
 	position:relative;
     margin: auto;
 	/* overflow: hidden; */
 }
 
-.index-form-frame .option{
+.index-form-frame .chat-option{
 	width:fit-content;
 	height:fit-content;
 	position: relative;
 	
-	left: 1000px;
-	top: 500px;
+	left: 53%;
+	top: 50%;
+}
+
+.index-form-frame .deck-option{
+	width:fit-content;
+	height:fit-content;
+	position: relative;
+	transform: rotate(-10deg);
+	left: 53%;
+	top: 35%;
+}
+
+.index-form-frame .launch-training{
+	width:fit-content;
+	height:fit-content;
+	position: relative;
+	left: 30%;
+	top: 40%;
+}
+
+.index-form-frame .logout-option{
+	width:fit-content;
+	height:fit-content;
+	position: relative;
+	transform: rotate(15deg);
+	left: 33%;
+	top: 15%;
 
 }
 
@@ -98,25 +128,16 @@ body{
 	height:600px;
 	position:absolute;
 	left: 0;
-	top: 225px;
+	top: 47%;
 	background-image:url('../images/idee/backgroundChat.png') ;
 	background-repeat: no-repeat;
 	background-size:cover;
-	z-index: 1;
+	z-index: 0;
 	display: none;
 	transform-origin: bottom left;
 	transform: rotate(180deg);
-	transition: transform 0.5s ease;
 }
 
-.phone .rotate-left{
-	display: block;
-	transform: rotate(-180deg);
-}
-
-.phone .rotate-right {
-	transform: rotate(180deg);
-}
 
 .chat-container{
 	width:fit-content;
@@ -128,31 +149,47 @@ body{
 	rotate: 7.3deg;
 	z-index: -1;
 }
+/* pointeur == none/ event == none faire sa sur le div qui contient le chat */
 
-.index-form-frame #chat{
-	width: 200px;
-	height: 60px;
-	background-image: url('../images/idee/bulle.png');
+.index-form-frame #chat, #deck, #training, #logout{
+	width: 300px;
+	height: 100px;
 	background-repeat: no-repeat;
 	background-size:contain;
 	color: white;
 	transition: transform 0.2 ease;
+	align-items: center;
 }
 
-#chat p{
-	padding: 20px;
-	padding-left: 60px;
+.index-form-frame #chat, #deck{
+	background-image: url('../images/idee/bulle.png');
 }
 
-#chat:hover{
+.index-form-frame #training, #logout{
+	background-image: url('../images/idee/bulle-right.png');
+}
+
+#chat p, #deck p, #training p, #logout p{
+	padding-top: 30px;
+	font-size: 20px;
+	text-align: center;
+}
+
+#chat:hover, #deck:hover, #training:hover, #logout:hover{
 	transform: scale(1.1);
 }
 
 #changerDeck {
     display: none;
     margin-top: 20px;
+	width:auto;
+	height:auto;
 }
 
+#changerDeck iframe {
+	width: 800px;
+	height: 500px;
+}
 
 
 #field {

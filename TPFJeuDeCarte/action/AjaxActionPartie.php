@@ -13,8 +13,13 @@
             $data["key"] = $_SESSION["key"];
             $data["type"] = $_POST["type"];
 
-            $data["uid"] = $_POST["uid"];
-            $data["targetuid"] = $_POST["targetuid"];
+            if(!empty($_POST["uid"])){
+                $data["uid"] = $_POST["uid"];
+            }
+
+            if(!empty($_POST["targetuid"])){
+                $data["targetuid"] = $_POST["targetuid"];
+            }
 
             $result = parent::callAPI("games/action", $data);
 

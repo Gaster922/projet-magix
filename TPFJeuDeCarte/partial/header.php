@@ -31,16 +31,7 @@
 							?>
 								<li><a href="login.php">Se connecter</a></li>
 							<?php
-							if (!empty($_SESSION["key"])) {
-								?>
-									<li id = "online" type="PVP"  name ="PVP" >
-										<a href="index.php?type=PVP">Chercher un Match</a>
-									</li>
-									<li id = "IA" type ="TRAINING" name ="TRAINING" >
-										<a href="index.php?type=TRAINING">Entrainement contre IA</a>
-									</li>
-								<?php
-							}
+							
 							
 						?>
 					</ul>

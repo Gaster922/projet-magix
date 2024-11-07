@@ -1,6 +1,6 @@
 window.addEventListener("load", () => {
 
-    document.getElementById('logoutButton').addEventListener('click', Logout);
+    document.getElementById('logout').addEventListener('click', Logout);
     
 });
 

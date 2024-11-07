@@ -2,44 +2,52 @@ window.addEventListener("load", () => {
 
 	const chatDiv = document.getElementById("chat");
 	const phoneDiv = document.querySelector(".phone");
+	const trainingDiv = document.getElementById("training");
+	
 
 	let phoneVisible = false;
+	let deckVisible = false;
 
-	document.getElementById('showIframeBtn').addEventListener('click', function() {
-		document.getElementById('changerDeck').style.display = 'block';
+	document.getElementById('deck').addEventListener('click', function() {
+		if(!deckVisible){
+			document.getElementById('changerDeck').style.display = 'block';
+			deckVisible = true;
+		}else{
+			document.getElementById('changerDeck').style.display = 'none';
+			deckVisible = false;
+		}
 	});
 
-	chatDiv.onclick = () =>{
-        // let node = document.querySelector(".chat-container");
-		// if (node.style.display == "none"){
-		// 	node.style.display = "block";
-		// } else {
-		// 	node.style.display = "none";
-		// }
-
-		if(phoneDiv.style.display = "none"){
-			phoneDiv.classList.remove("rotate-right");
-			phoneDiv.classList.add("rotate-left");
+	chatDiv.addEventListener('click', () => {
+     
+		console.log("yo");
+		if(!phoneVisible){
+			console.log("none");
 			phoneDiv.style.display = "block";
+
+			setTimeout(() => {
+				phoneDiv.style.transition = 'transform 0.1s linear';
+				phoneDiv.style.transform = "rotate("+0+"deg)";
+			}, 50);
 			phoneVisible = true;
 
-		} else {
-			phoneDiv.classList.remove("rotate-left");
-			phoneDiv.classList.add("rotate-right");
+		}else{
+			console.log("lol");
+
+			setTimeout(() => {
+				phoneDiv.style.display = "none";
+			}, 200)
+			phoneDiv.style.transition = 'transform 0.1s linear';
+			phoneDiv.style.transform = "rotate("+180+"deg)";
 			
-			phoneDiv.addEventListener("transitionend", () => {
-				if(phoneDiv.classList.contains("rotote-right")){
-					phoneDiv.style.display = "none";
-				}
-			}, {once:true});
 			phoneVisible = false;
-			
 		}
+    });
 
-    }
+	trainingDiv.onclick = () => {
+		window.location.href = "index.php?type=TRAINING";
+	};
 
-
-	
 
 });
 

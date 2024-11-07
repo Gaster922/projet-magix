@@ -21,11 +21,33 @@
 
 	<div class="index-form-frame">
 
-		<h1>Acceuil Jeu de Carte</h1>
-
-		<div class="option">
+		<div class="chat-option">
 			<div id="chat">
 				<p>chat</p>
+			</div>
+		</div>
+
+		<div class="deck-option">
+			<div id="deck">
+				<p>changer le deck</p>
+			</div>
+		</div>
+
+		<div class="launch-training">
+			<div id="training">
+				<p>lancer l'entrainmenent</p>
+			</div>
+		</div>
+
+		<!-- <div class="deck-option">
+			<div id="deck">
+				<p>changer le deck</p>
+			</div>
+		</div> -->
+
+		<div class="logout-option">
+			<div id="logout">
+				<p>Partir</p>
 			</div>
 		</div>
 		
@@ -45,7 +67,7 @@
 		</div>
 		
 
-		<button id="showIframeBtn">Changer Deck</button>
+		<!-- <button id="showIframeBtn">Changer Deck</button> -->
 
 		<div id="changerDeck">
 			<iframe 

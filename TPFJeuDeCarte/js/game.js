@@ -1,5 +1,3 @@
-let carteUID = null;
-
 const createNewCard = (data, div) => {
     const board = document.querySelector(div);
     
@@ -121,15 +119,16 @@ const updateMyInfo = (data) => {
 const loadingImg = () =>{
     const laodingImage = document.querySelector(".loading-screen img");
     let rotation = 0;
-    setInterval(() => {
-        rotation += 60;
-        laodingImage.style.transition = 'transform 1s linear';
-        laodingImage.style.transform = 'rotateY('+rotation+' deg)';
-
+    intervalLoading = setInterval(() => {
+        rotation = 360;
+        laodingImage.style.transition = 'transform 0.8s linear';
+        laodingImage.style.transform = 'rotateY('+rotation+'deg)';
+        console.log(rotation);
         setTimeout(() => {
             laodingImage.style.transition = "none";
         }, 1000)
-    },2000);
+    },1000);
+    
 }
 
 const state = () => {
@@ -140,8 +139,9 @@ const state = () => {
     .then(data => {
         console.log(data); // contient les cartes/état du jeu.
         const laodingScreen = document.querySelector('.loading-screen')
-        if(data != "WAITING") {
+        if(data != "WAITING" && data != "LAST_GAME_WON" && data != "LAST_GAME_LOST") {
             laodingScreen.style.display = "none";
+            clearInterval(intervalLoading);
             updateEnnemyInfo(data.opponent);
             updateMyInfo(data)
             createNewCard(data.opponent.board, '#ennemy-board');
@@ -151,7 +151,12 @@ const state = () => {
             }
             
             document.getElementById('Turn').textContent = 'ton tour : ' + data.yourTurn;
+        } else if(data == "LAST_GAME_WON" || data == "LAST_GAME_LOST"){
+            setTimeout(() => {
+                window.location.href = "index.php";
+            })
         }
+
         
 
     setTimeout(state, 1000); // Attendre 1 seconde avant de relancer l’appel
@@ -206,8 +211,13 @@ const attackCarte = (action, uid, targetuid) => {
 
 window.addEventListener("load", () => {
 
+    let carteUID = null;
+    let loadingVisible = true;
+    let intervalLoading;
+
     // fair ene sorte que quand la partie ce lance arreter le setInterval et mettre display none
-    loadingImg();
+        loadingImg();   
+    
     setTimeout(state, 1000); // Appel initial (attendre 1 seconde)
 
     document.getElementById("next-turn").onclick = () =>{
