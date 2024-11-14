@@ -1,3 +1,6 @@
+/* regarder balise audio pour faire lancer une musique de fond dans l'index et dans le combat */
+
+
 * {
 	margin:0;
 	padding:0;
@@ -124,14 +127,14 @@ body{
 }
 
 .phone{
-	width:780px;
-	height:600px;
+	width: 37vw;
+	height: 54vh;
 	position:absolute;
 	left: 0;
 	top: 47%;
 	background-image:url('../images/idee/backgroundChat.png') ;
 	background-repeat: no-repeat;
-	background-size:cover;
+	background-size:100% 100%;
 	z-index: 0;
 	display: none;
 	transform-origin: bottom left;
@@ -142,7 +145,7 @@ body{
 .chat-container{
 	width:fit-content;
 	height:fit-content;
-	left: 28%;
+	left: 27.5%;
 	top: 20px;
 	background-color: red;
 	position:relative;
@@ -152,8 +155,8 @@ body{
 /* pointeur == none/ event == none faire sa sur le div qui contient le chat */
 
 .index-form-frame #chat, #deck, #training, #logout{
-	width: 300px;
-	height: 100px;
+	width: 12.8vw;
+	height: 8vh;
 	background-repeat: no-repeat;
 	background-size:contain;
 	color: white;
@@ -170,8 +173,8 @@ body{
 }
 
 #chat p, #deck p, #training p, #logout p{
-	padding-top: 30px;
-	font-size: 20px;
+	padding-top: 10%;
+	font-size: 1.5vh;
 	text-align: center;
 }
 
@@ -288,8 +291,8 @@ body{
 	/* padding: 10px; */
 	margin: 5px;
 	border-radius: 8px;
-	width: 135px;
-	height: 190px;
+	width: 7vw;
+	height: 19vh;	
 	display: flex;
 	flex-direction: column;
 	justify-content: space-between;
@@ -297,27 +300,25 @@ body{
 
 	background-image: url('../images/Cartes/carte-1.png');
 	background-repeat: no-repeat;
-	background-size:cover;
+	background-size:100% 100%;
 }
 
 .carte .cout{
 	font-family:Arial, Helvetica, serif;
-	font-size: 15px;
-	color: black;
-	/* border: 1px solid white; */
-	-webkit-text-stroke-width: 1px;
-    -webkit-text-stroke-color: white;
+	font-size: 2vh;
+	color: rgb(250, 49, 233);
+	-webkit-text-stroke: 0.3px black;
 	margin: 5px;
 	align-self: flex-start;
 }
 
 .carte .effet{
 	font-family:Arial, Helvetica, sans-serif;
-	font-size: 8px;
+	font-size: 0.8vh;
 	font-family:Arial, Helvetica, sans-serif;
 	color: black;
     position: relative;
-    top: 40px; /* Ajustez cette valeur pour la position verticale */
+    top: 25%; /* Ajustez cette valeur pour la position verticale */
     margin-left: 10px;
     text-align: left;
 }
@@ -338,9 +339,13 @@ body{
 
 .infoCarte p{
 	font-family:Arial, Helvetica, sans-serif;
-	font-size: 15px;
+	font-size: 1.5vh;
 	margin: 0 3px;
 
+}
+
+.infoCarte .carteAttack{
+	color: red;
 }
 
 .selected {

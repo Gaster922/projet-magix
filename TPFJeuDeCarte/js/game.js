@@ -1,3 +1,6 @@
+// faire en sorte que quand je fait une action si il y,a un lag faire en sorte que tant qu'aucune reponse du serveur recu empecher de faire une autre action
+
+
 const createNewCard = (data, div) => {
     const board = document.querySelector(div);
     
@@ -93,8 +96,8 @@ const updateEnnemyInfo = (data) => {
     //document.querySelector("#ennemy-HUD .name").textContent = data.username;
     document.querySelector("#ennemy-HUD .classe").textContent = data.heroClass;
 
-    document.querySelector("#ennemy-HUD .hp").textContent = data.hp;
-    document.querySelector("#ennemy-HUD .mana").textContent = data.mp;
+    document.querySelector("#ennemy-HUD .point-hp").textContent = data.hp;
+    document.querySelector("#ennemy-HUD .point-mana").textContent = data.mp;
 
     document.getElementById("ennemy-nbr-carte").textContent = 'carte en main : ' + data.handSize;
     document.getElementById("ennemy-message").textContent = data.welcomeText;
@@ -120,14 +123,14 @@ const loadingImg = () =>{
     const laodingImage = document.querySelector(".loading-screen img");
     let rotation = 0;
     intervalLoading = setInterval(() => {
-        rotation = 360;
+        rotation += 360;
         laodingImage.style.transition = 'transform 0.8s linear';
         laodingImage.style.transform = 'rotateY('+rotation+'deg)';
         console.log(rotation);
         setTimeout(() => {
             laodingImage.style.transition = "none";
         }, 1000)
-    },1000);
+    },1500);
     
 }
 
@@ -216,7 +219,7 @@ window.addEventListener("load", () => {
     let intervalLoading;
 
     // fair ene sorte que quand la partie ce lance arreter le setInterval et mettre display none
-        loadingImg();   
+    loadingImg();   
     
     setTimeout(state, 1000); // Appel initial (attendre 1 seconde)
 

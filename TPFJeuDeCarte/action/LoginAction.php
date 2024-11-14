@@ -28,6 +28,7 @@
 					if(empty($_SESSION["key"])) {
 						$_SESSION["key"] = $key;
 					}
+					$_SESSION["visibility"] = CommonAction::$VISIBILITY_MEMBER;
 					//$_SESSION["username"] = $key;
 					header("location:index.php");
 					exit;

@@ -29,8 +29,9 @@
         </div>
 
         <div class=hpAndMan>
-            <div class=hp></div>
-            <div class=mana></div>
+            <div class="point-hp"></div>
+
+            <div class="point-mana"></div>
         </div>
 
         <div id=ennemy-nbr-carte></div>

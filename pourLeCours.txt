@@ -1,0 +1,55 @@
+creation d'un server:
+
+1) choisir une region
+
+2) choisir un distributeur linux qu'on doit configurer/ choisir une machine sur maketplace deja configurer
+
+3) choisir sa db de backup
+
+4) choisir un cpu : regular ssd, premium intel nvme ssd, premium amd nvme ssd
+
+5) choisir backup automatique : daily backup, weekly backup
+
+6) methode d'identification
+
+7)choisir un hostname
+
+8) pour ce connecter au server
+
+ouvrire git bash
+taper ssh root@l'adresse de votre server
+rentrer le mot de passe
+root@web3-website:~# cd /var/www/html repertoire ou ce trouve tout les fichier de mon server
+
+9) creer un site : touch index.html
+
+10) forcer les mise a jour automatique du serveur : app install undattend-upgrades update-notifier-common
+							dpkg-reconfigure unattended-upgrades
+							nano /etc/apt/apt.conf.d/50unattended-upgrades
+							unattended-upgrade::automatic-reboot "false"; mettre sur true
+							unattended-upgrade::automatic-reboot-time"04:00";
+							fois les configuration modifier relancer le serveur
+
+
+11) creer un utilisateur 
+adduser nom de l'utilisateur
+passwd votre mot de passe
+
+12) verifier si l'usage fonctionne 
+
+ouvrire un autre terminal et tappper la commande : ssh nom de l'utilisateur@l'adresse de votre server
+
+13) rendre l'utilisateur admin avec la commande su
+
+14) avec root changer la configuration du fichier pour desactiver root
+	nano /root/ssh/sshd_config
+	permitRootLogin no
+
+	systemctl restart ssh
+
+15) utiliser fileZilla pour transferer les fichiers
+-ecrire l'ip du serveur dans hote:
+-nom de l'utilisateur: uilisateur creer
+-mdp : mdp
+
+16) chown -R nom utilisateur html

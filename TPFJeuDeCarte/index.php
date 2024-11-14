@@ -60,7 +60,7 @@
 
 		<div class="phone">
 			<div class="chat-container">
-				<iframe style="width:475px;height:562px;" onload="applyStyles(this)"
+				<iframe style="width:22.4vw;height:52vh;" onload="applyStyles(this)"
 					src="https://magix.apps-de-cours.com/server/chat/<?=$_SESSION["key"]?>/large">
 				</iframe>
 			</div>
