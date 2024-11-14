@@ -288,8 +288,8 @@ body{
 	/* padding: 10px; */
 	margin: 5px;
 	border-radius: 8px;
-	width: 115px;
-	height: 160px;
+	width: 135px;
+	height: 190px;
 	display: flex;
 	flex-direction: column;
 	justify-content: space-between;

@@ -10,6 +10,9 @@
 		protected function executeAction() {
 			$hasConnectionError = false;
 
+           
+
+
 			if (isset($_GET['type'])) {
                 $data = [];
                 $data["key"] = $_SESSION["key"];
