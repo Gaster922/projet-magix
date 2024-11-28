@@ -3,10 +3,18 @@ window.addEventListener("load", () => {
 	const chatDiv = document.getElementById("chat");
 	const phoneDiv = document.querySelector(".phone");
 	const trainingDiv = document.getElementById("training");
+	const fightDiv = document.getElementById("fight");
+	const indexFrame = document.querySelector(".index-form-frame");
 	
 
 	let phoneVisible = false;
 	let deckVisible = false;
+	let historyVisible = false;
+
+	const audio = document.getElementById('lobbyMusic');
+	audio.muted = false;
+	audio.play();
+ 	audio.volume = 0.2;
 
 	document.getElementById('deck').addEventListener('click', function() {
 		if(!deckVisible){
@@ -17,6 +25,24 @@ window.addEventListener("load", () => {
 			deckVisible = false;
 		}
 	});
+
+	document.getElementById('historique').addEventListener('click', function() {
+		if(!historyVisible){
+			document.getElementById('historiqueContainer').style.display = 'block';
+			indexFrame.classList.add("floue");
+			historyVisible = true;
+		}
+	});
+
+	if(historyVisible){
+		window.addEventListener('click', () => {
+			
+			document.getElementById('historiqueContainer').style.display = 'none';
+			indexFrame.classList.remove("floue");
+			historyVisible = false;
+			
+		});
+	}
 
 	chatDiv.addEventListener('click', () => {
      
@@ -48,6 +74,10 @@ window.addEventListener("load", () => {
 		window.location.href = "index.php?type=TRAINING";
 	};
 
+	fightDiv.onclick = () => {
+		window.location.href = "index.php?type=PVP";
+	};
+
 
 });
 
@@ -71,3 +101,12 @@ const applyStyles = iframe => {
 		iframe.contentWindow.postMessage(JSON.stringify(styles), "*");	
     }, 100);
 }
+
+window.addEventListener("click", () => {
+	const audio = document.getElementById('lobbyMusic');
+	audio.muted = false;
+	audio.volume = 0.2;
+	audio.play();
+ 	
+}
+)

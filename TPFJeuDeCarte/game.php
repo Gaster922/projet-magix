@@ -15,6 +15,11 @@
 		<img src="./images/loading/loading.png" alt="">
 </div>
 
+<audio id="fightMusic" loop muted>
+    <source src="./musique/fight/musique-1.mp3" type="audio/mpeg">
+    Votre navigateur ne supporte pas l'élément audio.
+</audio>
+
 <div id=field>
 
     <div id=ennemy-HUD> 
@@ -50,25 +55,37 @@
     <div id="myInfo">
 
         <div class=info>
-            <div class=name></div>
+            <div class="nameAndClass">
+                <div class="profile-img"></div>
 
-            <div class=classe></div>
+                <div class=name>
+                    <p> <?php echo $_SESSION["username"] ?> </p>
+                </div>
 
-            <div class=hpAndMan>
+                <div class=classe></div>
+            </div>
+            
 
-                <div class="point-hp"></div>
+            <div class="hpAndMana">
 
-                <div class="point-mana"></div>
-                    
+            <div class="bar-container">
+
                 <div class="bar-hp-contain">
                     <div class="bar-hp"></div>
                 </div>
-            
+                
+                <div class="point-hp"></div>
+
+            </div>
+
+            <div class="bar-container">
+
                 <div class="bar-mana-contain">
                     <div class="bar-mana"></div>
                 </div>
 
-                
+                <div class="point-mana"></div>
+
             </div>
         </div>
 
@@ -77,7 +94,6 @@
 
         <div id="info-right">
         
-            <div id=nbrCarte></div>
             <!-- <div id="next-turn">Finir le tour</div> -->
             <div id="next-turn">
                 <p>Finir le tour</p>

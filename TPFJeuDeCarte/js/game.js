@@ -1,6 +1,5 @@
 // faire en sorte que quand je fait une action si il y,a un lag faire en sorte que tant qu'aucune reponse du serveur recu empecher de faire une autre action
 
-
 const createNewCard = (data, div) => {
     const board = document.querySelector(div);
     
@@ -93,19 +92,22 @@ const createNewCard = (data, div) => {
 // } 
 
 const updateEnnemyInfo = (data) => {
-    //document.querySelector("#ennemy-HUD .name").textContent = data.username;
+    const profileImg = document.querySelector("#ennemy-HUD .profile-img");
+    document.querySelector("#ennemy-HUD .name").textContent = data.username;
     document.querySelector("#ennemy-HUD .classe").textContent = data.heroClass;
 
     document.querySelector("#ennemy-HUD .point-hp").textContent = data.hp;
     document.querySelector("#ennemy-HUD .point-mana").textContent = data.mp;
 
     document.getElementById("ennemy-nbr-carte").textContent = 'carte en main : ' + data.handSize;
-    document.getElementById("ennemy-message").textContent = data.welcomeText;
+    //document.getElementById("ennemy-message").textContent = data.welcomeText;
+
+    profileImg.classList.add(data.heroClass);
 
 }
 
 const updateMyInfo = (data) => {
-    document.querySelector("#myInfo .name").textContent = data.username;
+    const profileImg = document.querySelector("#myInfo .profile-img");
     document.querySelector("#myInfo .classe").textContent = data.heroClass;
 
     document.querySelector("#myInfo .point-hp").textContent = data.hp;
@@ -114,8 +116,9 @@ const updateMyInfo = (data) => {
     document.querySelector("#myInfo .bar-hp").style.width = (data.hp / data.maxHp) * 100 + '%';
     document.querySelector("#myInfo .bar-mana").style.width = (data.mp / data.maxMp) * 100 + '%';
 
-    document.getElementById("nbrCarte").textContent = 'carte en main : ' + data.hand.lenght;
     //document.getElementById("message").textContent = data.welcomeText;
+
+    profileImg.classList.add(data.heroClass);
 
 }
 
@@ -145,6 +148,10 @@ const state = () => {
         if(data != "WAITING" && data != "LAST_GAME_WON" && data != "LAST_GAME_LOST") {
             laodingScreen.style.display = "none";
             clearInterval(intervalLoading);
+            const audio = document.getElementById('fightMusic');
+ 	        audio.volume = 0.1;
+	        audio.muted = false;
+            audio.play();
             updateEnnemyInfo(data.opponent);
             updateMyInfo(data)
             createNewCard(data.opponent.board, '#ennemy-board');
@@ -218,6 +225,9 @@ window.addEventListener("load", () => {
     let loadingVisible = true;
     let intervalLoading;
 
+    
+
+
     // fair ene sorte que quand la partie ce lance arreter le setInterval et mettre display none
     loadingImg();   
     
@@ -247,3 +257,12 @@ window.addEventListener("load", () => {
     }; 
 
 });
+
+
+window.addEventListener("click", () => {
+	audio.muted = false;
+	audio.volume = 0.1;
+	audio.play();
+ 	
+}
+)

@@ -28,14 +28,18 @@
 					if(empty($_SESSION["key"])) {
 						$_SESSION["key"] = $key;
 					}
+
+					if(empty($_SESSION["username"])) {
+						$_SESSION["username"] = $data["username"];
+					}
+
 					$_SESSION["visibility"] = CommonAction::$VISIBILITY_MEMBER;
-					//$_SESSION["username"] = $key;
 					header("location:index.php");
 					exit;
 					
 				}
 
-				//var_dump($_SESSION["key"]);
+				var_dump($_SESSION["username"]);
 
 				
 

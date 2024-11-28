@@ -15,11 +15,18 @@
 		<img src="./images/loading/loading.png" alt="">
 	</div> -->
 
-	<video autoplay muted loop id="myVideo">
-		<source src="background/backgroundLogin.mp4" type="video/mp4">
-	</video>
-
+	
 	<div class="index-form-frame">
+
+		<audio id="lobbyMusic" loop muted>
+			<source src="./musique/lobby/P5 OST 29 Beneath the Mask.mp3" type="audio/mpeg">
+			Votre navigateur ne supporte pas l'élément audio.
+		</audio>
+
+		<video autoplay muted loop id="myVideo">
+			<source src="background/backgroundLobby.mp4" type="video/mp4">
+		</video>
+
 
 		<div class="chat-option">
 			<div id="chat">
@@ -39,15 +46,21 @@
 			</div>
 		</div>
 
-		<!-- <div class="deck-option">
-			<div id="deck">
-				<p>changer le deck</p>
+		<div class="launch-fight">
+			<div id="fight">
+				<p>lancer le combat</p>
 			</div>
-		</div> -->
+		</div>
 
 		<div class="logout-option">
 			<div id="logout">
 				<p>Partir</p>
+			</div>
+		</div>
+
+		<div class="show-historic">
+			<div id="historique">
+				<p>historique</p>
 			</div>
 		</div>
 		
@@ -73,6 +86,10 @@
 			<iframe 
 				src="https://magix.apps-de-cours.com/server/deck/<?=$_SESSION["key"]?>">
 			</iframe>
+		</div>
+
+		<div id="historiqueContainer">
+
 		</div>
 
 		<!-- <div id="next-turn">
