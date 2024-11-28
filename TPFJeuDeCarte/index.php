@@ -6,6 +6,7 @@
 
 	require_once("partial/header.php");
 ?>
+	<script src="js/logout.js"></script>
 	<script src="js/index.js"></script>
 	<!--<script src="js/logout.js"></script>
 	<script src="js/chatStyle.js"></script> -->
@@ -27,6 +28,7 @@
 			<source src="background/backgroundLobby.mp4" type="video/mp4">
 		</video>
 
+		<div id="bloque"></div>
 
 		<div class="chat-option">
 			<div id="chat">

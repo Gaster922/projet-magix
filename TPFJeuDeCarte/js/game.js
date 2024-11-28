@@ -1,4 +1,4 @@
-// faire en sorte que quand je fait une action si il y,a un lag faire en sorte que tant qu'aucune reponse du serveur recu empecher de faire une autre action
+// faire en sorte que quand je fait une action si il y a un lag faire en sorte que tant qu'aucune reponse du serveur recu empecher de faire une autre action
 
 const createNewCard = (data, div) => {
     const board = document.querySelector(div);
@@ -67,6 +67,14 @@ const createNewCard = (data, div) => {
                     document.querySelectorAll("#myBoard .carte").forEach(c => c.classList.remove("selected"));
                 }
             }; 
+        }else if(board == document.querySelector("#ennemy-HUD")){
+            document.querySelector("#ennemy-HUD .profile-img").onclick = () => {
+                if(carteUID != null){
+                    //console.log("yo");
+                    attackCarte("ATTACK", carteUID, 0);
+                    carteUID = null
+                }
+            }; 
         }
 
         board.appendChild(carteDiv);
@@ -74,40 +82,32 @@ const createNewCard = (data, div) => {
 
 };
 
-
-
-
-// const createCardMyHand = (data, div) => {
-//     const hand = document.querySelector(div);
-    
-//     hand.innerHTML = '';
-    
-//     data.forEach(card => {
-//         const carteDiv = document.createElement("div");
-//         carteDiv.classList.add("carte");
-
-//         hand.appendChild(carteDiv);
-//     });
-
-// } 
-
 const updateEnnemyInfo = (data) => {
     const profileImg = document.querySelector("#ennemy-HUD .profile-img");
+    ennemyMana = data.mp;
+
     document.querySelector("#ennemy-HUD .name").textContent = data.username;
     document.querySelector("#ennemy-HUD .classe").textContent = data.heroClass;
 
     document.querySelector("#ennemy-HUD .point-hp").textContent = data.hp;
     document.querySelector("#ennemy-HUD .point-mana").textContent = data.mp;
 
+    document.querySelector("#ennemy-HUD .bar-hp").style.width = (data.hp / data.maxHp) * 100 + '%';
+    document.querySelector("#ennemy-HUD .bar-mana").style.width = (data.mp / data.maxMp) * 100 + '%';
+
     document.getElementById("ennemy-nbr-carte").textContent = 'carte en main : ' + data.handSize;
     //document.getElementById("ennemy-message").textContent = data.welcomeText;
 
-    profileImg.classList.add(data.heroClass);
+    image = '../images/Autres/' + data.heroClass + '.png'
+
+    profileImg.style.backgroundImage = 'url('+image+')';
 
 }
 
 const updateMyInfo = (data) => {
     const profileImg = document.querySelector("#myInfo .profile-img");
+    myMana = data.mp;
+
     document.querySelector("#myInfo .classe").textContent = data.heroClass;
 
     document.querySelector("#myInfo .point-hp").textContent = data.hp;
@@ -118,7 +118,9 @@ const updateMyInfo = (data) => {
 
     //document.getElementById("message").textContent = data.welcomeText;
 
-    profileImg.classList.add(data.heroClass);
+    image = '../images/Autres/' + data.heroClass + '.png'
+
+    profileImg.style.backgroundImage = 'url('+image+')';
 
 }
 
@@ -166,8 +168,6 @@ const state = () => {
                 window.location.href = "index.php";
             })
         }
-
-        
 
     setTimeout(state, 1000); // Attendre 1 seconde avant de relancer l’appel
     })
@@ -222,10 +222,13 @@ const attackCarte = (action, uid, targetuid) => {
 window.addEventListener("load", () => {
 
     let carteUID = null;
-    let loadingVisible = true;
-    let intervalLoading;
-
+    let myPv = null;
+    let myMana = null;
+    let ennemyPv = null;
+    let ennemyMana = null;
     
+
+    console.log(myMana);
 
 
     // fair ene sorte que quand la partie ce lance arreter le setInterval et mettre display none
@@ -245,24 +248,31 @@ window.addEventListener("load", () => {
         Gameaction("HERO_POWER")
     }
 
-
     //selectioner l'ennemie pour l'attaquer
-    document.querySelector("#ennemy-HUD .profile-img").onclick = () => {
-        if(carteUID != null){
-            //console.log();
-            attackCarte("ATTACK", carteUID, 0);
-            carteUID = null
-            document.querySelectorAll("#myBoard .carte").forEach(c => c.classList.remove("selected"));
-        }
-    }; 
+    // document.querySelector("#ennemy-HUD .profile-img").onclick = () => {
+    //     if(carteUID != null){
+    //         //console.log("yo");
+    //         attackCarte("ATTACK", carteUID, 0);
+    //         carteUID = null
+    //     }
+    // }; 
+
+    //regler le probleme de attack l'ennemy
+    //faire en sorte que si c pas mon tour rendre tout mon cotes gris/transparent
+    //faire en sorte que si j'ai pas assez de mana la carte et griser/transparent
+    //faire afficher le message d'erreur peut pas jouer/ carte sleep etc
+    //faire afficher un bulle de dialogue au debut du fight
+    //terminer la bd creer une bd pour l'historique et rajouter un porcentage de win (pas dans la bd)
+    // faire un ecran de win et de lose
 
 });
 
 
 window.addEventListener("click", () => {
-	audio.muted = false;
-	audio.volume = 0.1;
-	audio.play();
+    const audio = document.getElementById('fightMusic');
+    audio.muted = false;
+    audio.volume = 0.1;
+    audio.play();
+    
  	
-}
-)
+});

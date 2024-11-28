@@ -3,7 +3,6 @@
 <html lang="fr">
     <head>
         <link href="css/global.css" rel="stylesheet" />
-		<script src="js/logout.js"></script>
 		<title>Jeu De Cartes</title>
 		<meta charset="utf-8" />
     </head>

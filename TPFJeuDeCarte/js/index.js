@@ -26,23 +26,32 @@ window.addEventListener("load", () => {
 		}
 	});
 
-	document.getElementById('historique').addEventListener('click', function() {
-		if(!historyVisible){
-			document.getElementById('historiqueContainer').style.display = 'block';
-			indexFrame.classList.add("floue");
-			historyVisible = true;
-		}
-	});
-
-	if(historyVisible){
-		window.addEventListener('click', () => {
-			
+	window.addEventListener('click', () => {
+		if(historyVisible) {
+			console.log("yo");
 			document.getElementById('historiqueContainer').style.display = 'none';
+			document.getElementById('bloque').style.display = 'none';
 			indexFrame.classList.remove("floue");
 			historyVisible = false;
 			
-		});
-	}
+		}
+	});
+
+
+	//si sa marche pas faire un event.stoppropagation()
+
+	document.getElementById('historique').addEventListener('click', function(event) {
+		if(!historyVisible){
+			document.getElementById('historiqueContainer').style.display = 'block';
+			document.getElementById('bloque').style.display = 'block';
+			indexFrame.classList.add("floue");
+			
+			historyVisible = true;
+			event.stopPropagation();
+		}
+	});
+
+	
 
 	chatDiv.addEventListener('click', () => {
      
@@ -103,10 +112,9 @@ const applyStyles = iframe => {
 }
 
 window.addEventListener("click", () => {
-	const audio = document.getElementById('lobbyMusic');
-	audio.muted = false;
-	audio.volume = 0.2;
-	audio.play();
+		const audio = document.getElementById('lobbyMusic');
+		audio.muted = false;
+		audio.volume = 0.2;
+		audio.play();
  	
-}
-)
+});

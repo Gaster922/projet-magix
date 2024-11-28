@@ -149,6 +149,14 @@ body{
 	top: 16%;
 }
 
+#bloque{
+	width: 100%;
+	height: 100%;
+	opacity: 0;
+	z-index: 4;
+	display: none;
+}
+
 .phone{
 	width: 37vw;
 	height: 54vh;
@@ -212,6 +220,8 @@ body{
 #changerDeck {
     display: none;
     margin-top: 20px;
+	z-index: 10;
+	position:relative;
 	width:auto;
 	height:auto;
 }
@@ -261,19 +271,21 @@ body{
 	width: 100%;
 	background-color: rgba(0, 0, 0, 0.9) ;
 	color: white;
+	padding: 10px;
 	
 }
 
 #ennemy-HUD{
-	flex: 10%;
-	height: 100px;
+	height: 130px;
 }
+
+
 
 #myInfo {
     height: 200px;
 }
 
-#myInfo .info {
+#myInfo .info, #ennemy-HUD .info {
     width: 100%;
     display: flex;
 	justify-content: space-around;
@@ -354,6 +366,11 @@ body{
 
 }
 
+#ennemy-board .carte, #myBoard .carte{
+	height: 45%;
+
+}
+
 .profile-img{
 	width: 70px;
 	height: 70px;
@@ -364,61 +381,62 @@ body{
 }
 
 .Warrior{
-	background-image: url('../images/Autres/P5_Ryuji_SakomotoPP.png');
+	background-image: url('../images/Autres/Warrior.png');
 
 }
 
 .Priest{
-	background-image: url('../images/Autres/Kasumi_Yoshizawa.png');
+	background-image: url('../images/Autres/Priest.png');
 
 }
 
 
 .Hunter{
-	background-image: url('../images/Autres/P5X_MakotoPP.png');
+	background-image: url('../images/Autres/Hunter.png');
 
 }
 
 
 .Warlock{
-	background-image: url('../images/Autres/P5X_HaruPP.png');
+	background-image: url('../images/Autres/Warlock.png');
 
 }
 
 
 .DemonHunter{
-	background-image: url('../images/Autres/P5X_AnnPP.png');
+	background-image: url('../images/Autres/DemonHunter.png');
 
 }
 
 
 .Rogue{
-	background-image: url('../images/Autres/Yusuke-Kitagawa.png');
+	background-image: url('../images/Autres/Rogue.png');
 }
 
 .Paladin{
-	background-image: url('../images/Autres/P5R_Morgana.png');
+	background-image: url('../images/Autres/Paladin.png');
 
 }
 
 .Shaman{
-	background-image: url('../images/Autres/P5S_FutabPPa.png');
+	background-image: url('../images/Autres/Shaman.png');
 
 }
 
 .Druid{
-	background-image: url('../images/Autres/Makoto_Nijima.png');
+	background-image: url('../images/Autres/Druid.png');
 
 }
 
 .Mage{
-	background-image: url('../images/Autres/Phantom_renderPP.png');
+	background-image: url('../images/Autres/Mage.png');
 
 }
 
 
 .myHand {
 	display: flex;
+	height: 100%;
 }
 
 .carte {
@@ -427,8 +445,8 @@ body{
 	/* padding: 10px; */
 	margin: 5px;
 	border-radius: 8px;
-	width: 7vw;
-	height: 19vh;	
+	width: 6vw;
+	/* height: 19vh;	 */
 	display: flex;
 	flex-direction: column;
 	justify-content: space-between;
@@ -441,7 +459,9 @@ body{
 
 .carte .cout{
 	font-family:Arial, Helvetica, serif;
-	font-size: 2vh;
+	font-size: clamp(2px, 2vh, 2vw);
+	font-weight: 700;
+	text-shadow: 1px 1px white;
 	color: rgb(250, 49, 233);
 	-webkit-text-stroke: 0.3px black;
 	margin: 5px;

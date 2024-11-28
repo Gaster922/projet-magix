@@ -26,22 +26,45 @@
 
         <!-- <div id=ennemy-hand></div> -->
 
-        <div class="profile-img"></div>
+        <div class="info">
 
-        <div class=info>
-            <div class=name></div>
-            <div class=classe></div>
+            <div class="nameAndClass">
+                <div class="profile-img"></div>
+
+                <div class=name>
+                    <p> <?php echo $_SESSION["username"] ?> </p>
+                </div>
+
+                <div class=classe></div>
+            </div>
+
+            <div class="hpAndMana">
+                    <div class="bar-container">
+
+                        <div class="bar-hp-contain">
+                            <div class="bar-hp"></div>
+                        </div>
+
+                        <div class="point-hp"></div>
+
+                    </div>
+
+                    <div class="bar-container">
+
+                        <div class="bar-mana-contain">
+                            <div class="bar-mana"></div>
+                        </div>
+
+                        <div class="point-mana"></div>
+
+                </div>
+            </div>
+
+            <div id=ennemy-nbr-carte></div>
+
+            <div id=ennemy-message></div>
+
         </div>
-
-        <div class=hpAndMan>
-            <div class="point-hp"></div>
-
-            <div class="point-mana"></div>
-        </div>
-
-        <div id=ennemy-nbr-carte></div>
-
-        <div id=ennemy-message></div>
     </div>
 
     <div id=battle>
@@ -68,49 +91,49 @@
 
             <div class="hpAndMana">
 
-            <div class="bar-container">
+                <div class="bar-container">
 
-                <div class="bar-hp-contain">
-                    <div class="bar-hp"></div>
-                </div>
-                
-                <div class="point-hp"></div>
+                    <div class="bar-hp-contain">
+                        <div class="bar-hp"></div>
+                    </div>
+                    
+                    <div class="point-hp"></div>
 
-            </div>
-
-            <div class="bar-container">
-
-                <div class="bar-mana-contain">
-                    <div class="bar-mana"></div>
                 </div>
 
-                <div class="point-mana"></div>
+                <div class="bar-container">
+
+                    <div class="bar-mana-contain">
+                        <div class="bar-mana"></div>
+                    </div>
+
+                    <div class="point-mana"></div>
+
+                </div>
+            </div>
+
+            <div class=myHand>
+            </div>
+
+            <div id="info-right">
+            
+                <!-- <div id="next-turn">Finir le tour</div> -->
+                <div id="next-turn">
+                    <p>Finir le tour</p>
+                </div>
+                <!-- <div id="surrender">Abandonner</div> -->
+                <div id="surrender">
+                    <p>Abandonner</p>
+                </div>
+                <!-- <div id="power">Hero Power</div> -->
+                <div id="power">
+                    <p>Hero Power</p>
+                </div>
 
             </div>
+
+            <!-- <div id=message></div> -->
         </div>
-
-        <div class=myHand>
-        </div>
-
-        <div id="info-right">
-        
-            <!-- <div id="next-turn">Finir le tour</div> -->
-            <div id="next-turn">
-                <p>Finir le tour</p>
-            </div>
-            <!-- <div id="surrender">Abandonner</div> -->
-            <div id="surrender">
-                <p>Abandonner</p>
-            </div>
-            <!-- <div id="power">Hero Power</div> -->
-            <div id="power">
-                <p>Hero Power</p>
-            </div>
-
-        </div>
-
-        <!-- <div id=message></div> -->
-
     </div>
 
 
