@@ -34,6 +34,11 @@ body{
 	display: none;
 }
 
+.disable{
+	pointer-events: none;
+	opacity: 0.5;
+}
+
 /* .header{
 	position: fixed;
 } */
@@ -380,60 +385,6 @@ body{
 	border: 2px solid white;
 }
 
-.Warrior{
-	background-image: url('../images/Autres/Warrior.png');
-
-}
-
-.Priest{
-	background-image: url('../images/Autres/Priest.png');
-
-}
-
-
-.Hunter{
-	background-image: url('../images/Autres/Hunter.png');
-
-}
-
-
-.Warlock{
-	background-image: url('../images/Autres/Warlock.png');
-
-}
-
-
-.DemonHunter{
-	background-image: url('../images/Autres/DemonHunter.png');
-
-}
-
-
-.Rogue{
-	background-image: url('../images/Autres/Rogue.png');
-}
-
-.Paladin{
-	background-image: url('../images/Autres/Paladin.png');
-
-}
-
-.Shaman{
-	background-image: url('../images/Autres/Shaman.png');
-
-}
-
-.Druid{
-	background-image: url('../images/Autres/Druid.png');
-
-}
-
-.Mage{
-	background-image: url('../images/Autres/Mage.png');
-
-}
-
-
 .myHand {
 	display: flex;
 	height: 100%;
@@ -551,6 +502,23 @@ body{
 #next-turn:hover, #surrender:hover, #power:hover{
 	transform: scale(1.1);
 }
+
+.cart-desactiver{
+	opacity: 0.5;
+}
+
+#popup-message{
+	position: fixed;
+	background-color: white;
+	padding: 10px;
+	border-radius: 5px;
+	font-size: 18px;
+	font-weight: bold;
+	z-index: 10;
+	opacity: 0;
+	transition: opacity 0.3s ease-in-out;
+}
+
 
 
 

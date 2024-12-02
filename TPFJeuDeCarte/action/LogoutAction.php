@@ -1,6 +1,5 @@
 <?php
 	require_once("action/CommonAction.php");
-	require_once("action/DAO/UserDAO.php");
 
 	class LogoutAction extends CommonAction {
 		
@@ -23,9 +22,8 @@
 				session_start();
 				exit;
 				
-				return[];
             }
-
-			//return compact("hasConnectionError");
+			
+			return[];
 		}
 	}

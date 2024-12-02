@@ -1,5 +1,14 @@
 // faire en sorte que quand je fait une action si il y a un lag faire en sorte que tant qu'aucune reponse du serveur recu empecher de faire une autre action
 
+let demandeEnAttente = false;
+let carteUID = null;
+let myPv = null;
+let myMana = null;
+let ennemyPv = null;
+let ennemyMana = null;
+
+let ennemyName = null;
+
 const createNewCard = (data, div) => {
     const board = document.querySelector(div);
     
@@ -46,6 +55,9 @@ const createNewCard = (data, div) => {
 
 
         if(board == document.querySelector(".myHand")) {
+            if(card.cost > myMana){
+                carteDiv.classList.add("cart-desactiver");
+            } 
             carteDiv.onclick = () => {
                 jouerCarte("PLAY", card.uid);
             } 
@@ -67,16 +79,7 @@ const createNewCard = (data, div) => {
                     document.querySelectorAll("#myBoard .carte").forEach(c => c.classList.remove("selected"));
                 }
             }; 
-        }else if(board == document.querySelector("#ennemy-HUD")){
-            document.querySelector("#ennemy-HUD .profile-img").onclick = () => {
-                if(carteUID != null){
-                    //console.log("yo");
-                    attackCarte("ATTACK", carteUID, 0);
-                    carteUID = null
-                }
-            }; 
         }
-
         board.appendChild(carteDiv);
     });
 
@@ -145,50 +148,88 @@ const state = () => {
     })
     .then(response => response.json())
     .then(data => {
-        console.log(data); // contient les cartes/état du jeu.
         const laodingScreen = document.querySelector('.loading-screen')
-        if(data != "WAITING" && data != "LAST_GAME_WON" && data != "LAST_GAME_LOST") {
+        if(typeof data !== "string") {
+
+            // ennemyName = data.opponent.username;
+
             laodingScreen.style.display = "none";
             clearInterval(intervalLoading);
-            const audio = document.getElementById('fightMusic');
- 	        audio.volume = 0.1;
-	        audio.muted = false;
-            audio.play();
+
+            musique();
+
             updateEnnemyInfo(data.opponent);
-            updateMyInfo(data)
+            updateMyInfo(data);
+
             createNewCard(data.opponent.board, '#ennemy-board');
             createNewCard(data.hand, '.myHand');
+
             if(data.board.size != 0){
                 createNewCard(data.board, '#myBoard');
             }
             
             document.getElementById('Turn').textContent = 'ton tour : ' + data.yourTurn;
+            const myBoard = document.querySelector("#myBoard");
+            const myInfo = document.querySelector("#myInfo");
+
+            if(!data.yourTurn){
+                myBoard.classList.add("disable");
+                myInfo.classList.add("disable");
+
+            } else{
+                myBoard.classList.remove("disable");
+                myInfo.classList.remove("disable");
+            }
+
         } else if(data == "LAST_GAME_WON" || data == "LAST_GAME_LOST"){
+            if(ennemyName != null){
+                setHistorique(ennemyName, data);
+                ennemyName = null;
+            }
+
             setTimeout(() => {
                 window.location.href = "index.php";
-            })
-        }
+            }, 2000);
+        } 
 
-    setTimeout(state, 1000); // Attendre 1 seconde avant de relancer l’appel
-    })
+        setTimeout(state, 1000); // Attendre 1 seconde avant de relancer l’appel
+    });
 
-}
+};
 
 const Gameaction = (action) => {
+
+    if(demandeEnAttente){
+        console.log("une action est deja en cours.");
+        return;
+    }
+    demandeEnAttente = true;
+
     let form = new FormData();
     form.append("type", action)
     fetch("action.php", {   // Il faut créer cette page et son contrôleur appelle 
-        method : "POST",        // l’API (games/state)
+        method : "POST",    // l’API (games/state)
         body: form
        })
-       .then(response => response.json())
-       .then(data => {
-           console.log(data); // contient les cartes/état du jeu.
-       })
+    .then(response => response.json())
+    .then(data => {
+        if (typeof data === "string") {
+            console.log("yo");
+            showPopuMessage(data);
+        }
+    })
+    .finally(() => {
+    demandeEnAttente = false;
+    });
 }
 
 const jouerCarte = (action, uid,) => {
-    console.log(uid)
+    if(demandeEnAttente){
+        console.log("une action est deja en cours.");
+        return;
+    }
+
+    demandeEnAttente = true;
     let form = new FormData();
     form.append("type", action)
     form.append("uid", uid)
@@ -196,14 +237,25 @@ const jouerCarte = (action, uid,) => {
         method : "POST",        
         body: form
        })
-       .then(response => response.json())
-       .then(data => {
-           console.log(data); 
-       })
+    .then(response => response.json())
+    .then(data => {
+        if (typeof data === "string") {
+            console.log("yo");
+            showPopuMessage(data);
+        }
+    })
+    .finally(() => {
+    demandeEnAttente = false;
+    });
 }
 
 const attackCarte = (action, uid, targetuid) => {
-    console.log(uid)
+    if(demandeEnAttente){
+        console.log("une action est deja en cours.");
+        return;
+    }
+    demandeEnAttente = true;
+
     let form = new FormData();
     form.append("type", action);
     form.append("uid", uid);
@@ -215,21 +267,46 @@ const attackCarte = (action, uid, targetuid) => {
        })
        .then(response => response.json())
        .then(data => {
-           console.log(data); 
+           if (typeof data === "string") {
+                console.log("yo");
+                showPopuMessage(data);
+            }
        })
+       .finally(() => {
+            demandeEnAttente = false;
+       });
 }
 
+const showPopuMessage = (message, duration = 3000) => {
+    const popup = document.getElementById("popup-message");
+    popup.textContent = message;
+    popup.style.opacity = 1;
+
+    setTimeout(() => {
+        popup.style.opacity = 0;
+    }, duration);
+};
+
+const setHistorique = (ennemy, types) => {
+    let form = new FormData();
+    form.append("ennemy", ennemy);
+    form.append("types", types);
+
+    fetch("historique.php", {   
+        method : "POST",        
+        body: form
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.status == "success") {
+            console.log("Historique enregistré.");
+        }
+    });
+       
+};
+       
+
 window.addEventListener("load", () => {
-
-    let carteUID = null;
-    let myPv = null;
-    let myMana = null;
-    let ennemyPv = null;
-    let ennemyMana = null;
-    
-
-    console.log(myMana);
-
 
     // fair ene sorte que quand la partie ce lance arreter le setInterval et mettre display none
     loadingImg();   
@@ -249,30 +326,27 @@ window.addEventListener("load", () => {
     }
 
     //selectioner l'ennemie pour l'attaquer
-    // document.querySelector("#ennemy-HUD .profile-img").onclick = () => {
-    //     if(carteUID != null){
-    //         //console.log("yo");
-    //         attackCarte("ATTACK", carteUID, 0);
-    //         carteUID = null
-    //     }
-    // }; 
+    document.querySelector("#ennemy-HUD .profile-img").onclick = () => {
+        if(carteUID != null){
+            //console.log("yo");
+            attackCarte("ATTACK", carteUID, 0);
+            carteUID = null
+        }
+    }; 
 
-    //regler le probleme de attack l'ennemy
-    //faire en sorte que si c pas mon tour rendre tout mon cotes gris/transparent
-    //faire en sorte que si j'ai pas assez de mana la carte et griser/transparent
-    //faire afficher le message d'erreur peut pas jouer/ carte sleep etc
     //faire afficher un bulle de dialogue au debut du fight
     //terminer la bd creer une bd pour l'historique et rajouter un porcentage de win (pas dans la bd)
     // faire un ecran de win et de lose
 
 });
 
-
-window.addEventListener("click", () => {
+const musique = () => {
     const audio = document.getElementById('fightMusic');
     audio.muted = false;
     audio.volume = 0.1;
     audio.play();
-    
- 	
+}
+
+window.addEventListener("click", () => {
+    musique();
 });
