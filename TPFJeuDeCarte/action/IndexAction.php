@@ -1,5 +1,6 @@
 <?php
 	require_once("action/CommonAction.php");
+    require_once("action/DAO/AnswerDAO.php");
 
 	class IndexAction extends CommonAction {
 		
@@ -9,8 +10,7 @@
 
 		protected function executeAction() {
 			$hasConnectionError = false;
-
-           
+            
 
 
 			if (isset($_GET['type'])) {
@@ -31,10 +31,25 @@
                     $hasConnectionError = true;
                 }
                 
-
-                
             }
 
-			return compact("hasConnectionError");
+            $answer = AnswerDAO::getHistorique($_SESSION["username"]);
+
+            $totalGame = count($answer);
+            $wins = 0;
+            $winRate = 0;
+
+            foreach ($answer as $reponse){
+                if($reponse["resultat"] == "Victoire"){
+                    $wins++;
+                }
+            }
+
+            if($totalGame > 0){
+                $winRate = round(($wins/ $totalGame) * 100, 2);
+            }
+
+
+			return compact("answer", "winRate");
 		}
 	}	

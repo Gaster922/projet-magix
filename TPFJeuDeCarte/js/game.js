@@ -151,7 +151,7 @@ const state = () => {
         const laodingScreen = document.querySelector('.loading-screen')
         if(typeof data !== "string") {
 
-            // ennemyName = data.opponent.username;
+            ennemyName = data.opponent.username;
 
             laodingScreen.style.display = "none";
             clearInterval(intervalLoading);
@@ -183,6 +183,7 @@ const state = () => {
 
         } else if(data == "LAST_GAME_WON" || data == "LAST_GAME_LOST"){
             if(ennemyName != null){
+                console.log("1");
                 setHistorique(ennemyName, data);
                 ennemyName = null;
             }
@@ -192,7 +193,7 @@ const state = () => {
             }, 2000);
         } 
 
-        setTimeout(state, 1000); // Attendre 1 seconde avant de relancer l’appel
+        setTimeout(state, 3000); // Attendre 1 seconde avant de relancer l’appel
     });
 
 };
@@ -288,9 +289,10 @@ const showPopuMessage = (message, duration = 3000) => {
 };
 
 const setHistorique = (ennemy, types) => {
+    console.log("yo");
     let form = new FormData();
     form.append("ennemy", ennemy);
-    form.append("types", types);
+    form.append("type", types);
 
     fetch("historique.php", {   
         method : "POST",        

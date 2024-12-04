@@ -16,6 +16,38 @@
 		<img src="./images/loading/loading.png" alt="">
 	</div> -->
 
+	<div id="historiqueContainer">
+		<div id="pourcentage"> <p> Win rate : <?=  $data["winRate"] ?> % </p> </div>
+		<div id="Historique">
+			<div id="historiqueHeader">
+				<div class="title"> <h3>Hisorique</h3></div>
+			</div>
+
+			<?php
+				foreach($data["answer"] as $reponse){
+					?>
+					<div class="answer">
+
+						<div class="nom_joueur">
+								<?=  $reponse["nom_joueur"] ?>
+						</div>
+						<div class="nom_ennemi">
+							<?=  $reponse["nom_ennemi"] ?>
+						</div>
+						<div class="resultat">
+							<?=  $reponse["resultat"] ?>
+						</div>
+						<div class="date_match">
+							<?=  $reponse["date_match"] ?>
+						</div>
+					</div>
+					<?php
+				}
+			?>
+			
+		</div>
+	</div>
+
 	
 	<div class="index-form-frame">
 
@@ -32,25 +64,25 @@
 
 		<div class="chat-option">
 			<div id="chat">
-				<p>chat</p>
+				<p>Chat</p>
 			</div>
 		</div>
 
 		<div class="deck-option">
 			<div id="deck">
-				<p>changer le deck</p>
+				<p>Changer le deck</p>
 			</div>
 		</div>
 
 		<div class="launch-training">
 			<div id="training">
-				<p>lancer l'entrainmenent</p>
+				<p>Lancer l'entrainmenent</p>
 			</div>
 		</div>
 
 		<div class="launch-fight">
 			<div id="fight">
-				<p>lancer le combat</p>
+				<p>Lancer le combat</p>
 			</div>
 		</div>
 
@@ -62,7 +94,7 @@
 
 		<div class="show-historic">
 			<div id="historique">
-				<p>historique</p>
+				<p>Historique</p>
 			</div>
 		</div>
 		
@@ -90,9 +122,7 @@
 			</iframe>
 		</div>
 
-		<div id="historiqueContainer">
-
-		</div>
+		
 
 
 		<!-- <div id="next-turn">

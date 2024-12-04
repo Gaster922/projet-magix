@@ -6,28 +6,25 @@
     class HistoriqueAction extends CommonAction {
 
         public function __construct() {
-            parent::__construct(CommonAction::$VISIBILITY_ADMINISRTATOR);
+            parent::__construct(CommonAction::$VISIBILITY_MEMBER);
         }
 
         protected function executeAction() {
             
-            $username["name"] = $_SESSION["username"];
-            $ennemy["ennemy"] = $_POST["ennemy"];
+            $username = $_SESSION["username"];
+            $ennemy = $_POST["ennemy"];
 
             if($_POST["type"] == "LAST_GAME_WON"){
-                $type["type"] = "Gagner";
+                $type = "Gagner";
             }else{
-                $type["type"] = "Perdu";
+                $type = "Perdu";
             }
 
-            if($username && $ennemy && $type){
+            if($username != null && $ennemy != null && $type != null){
                 AnswerDAO::setHistorique($username, $ennemy, $type);
             }
 
-
-
-            
-
-            return[];
+            return ["status" => "success"];
+        
         }
     }
