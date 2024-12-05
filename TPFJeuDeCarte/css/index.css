@@ -1,0 +1,208 @@
+.index-form-frame{
+	width: 100%;
+	height: 100%;
+	position:relative;
+    margin: auto;
+	overflow: hidden; 
+	font-family: 'Regular';
+}
+
+.index-form-frame .chat-option{
+	width:fit-content;
+	height:fit-content;
+	position: relative;
+	
+	left: 53%;
+	top: 53%;
+}
+
+.index-form-frame .deck-option{
+	width:fit-content;
+	height:fit-content;
+	position: relative;
+	transform: rotate(-10deg);
+	left: 53%;
+	top: 35%;
+}
+
+.index-form-frame .launch-training{
+	width:fit-content;
+	height:fit-content;
+	position: relative;
+	left: 30%;
+	top: 35%;
+}
+
+.index-form-frame .launch-fight{
+	width:fit-content;
+	height:fit-content;
+	position: relative;
+	transform: rotate(-15deg);
+	left: 29%;
+	top: 35%;
+}
+
+.index-form-frame .logout-option{
+	width:fit-content;
+	height:fit-content;
+	position: relative;
+	transform: rotate(15deg);
+	left: 32%;
+	top: 8%;
+}
+
+.index-form-frame .show-historic{
+	width:fit-content;
+	height:fit-content;
+	position: relative;
+	transform: rotate(10deg);
+	left: 53%;
+	top: 16%;
+}
+
+#bloque{
+	width: 100%;
+	height: 100%;
+	opacity: 0;
+	z-index: 4;
+	display: none;
+}
+
+.phone{
+	width: 37vw;
+	height: 54vh;
+	position:absolute;
+	left: 0;
+	top: 47%;
+	background-image:url('../images/idee/backgroundChat.png') ;
+	background-repeat: no-repeat;
+	background-size:100% 100%;
+	z-index: 0;
+	display: none;
+	transform-origin: bottom left;
+	transform: rotate(180deg);
+}
+
+
+.chat-container{
+	width:fit-content;
+	height:fit-content;
+	left: 27.5%;
+	top: 13px;
+	background-color: red;
+	position:relative;
+	rotate: 7.3deg;
+	z-index: -1;
+	overflow: hidden;
+}
+
+.chat-container iframe {
+	overflow: hidden;
+}
+
+.index-form-frame #chat, #deck, #training, #logout, #fight, #historique{
+	width: 13vw;
+	height: 9vh;
+	background-repeat: no-repeat;
+	background-size:contain;
+	color: white;
+	transition: transform 0.2 ease;
+	align-items: center;
+}
+
+.index-form-frame #chat, #deck, #historique{
+	background-image: url('../images/idee/bulle.png');
+}
+
+.index-form-frame #training, #logout, #fight{
+	background-image: url('../images/idee/bulle-right.png');
+}
+
+#chat p, #deck p, #training p, #logout p, #fight p, #historique p{
+	padding-top: 10%;
+	font-size: 1.7vh;
+	text-align: center;
+}
+
+#chat:hover, #deck:hover, #training:hover, #logout:hover, #fight:hover, #historique:hover{
+	transform: scale(1.1);
+}
+
+#changerDeck {
+    display: none;
+    margin-top: 20px;
+	z-index: 10;
+	position:relative;
+	width:auto;
+	height:auto;
+}
+
+#changerDeck iframe {
+	width: 800px;
+	height: 500px;
+}
+
+.floue{
+	filter: blur(3px);
+}
+
+#historiqueContainer{
+	background-color: rgba(0, 0, 0, 0.8);
+	display: none;
+	width: 50vw;
+	height: 50vh;
+	position: fixed;
+	left: 47%;
+	bottom: 10%;
+	z-index: 10;
+}
+
+#historiqueContainer * {
+    pointer-events: auto;
+	font-family: 'Regular';
+
+}
+
+#historiqueContainer #pourcentage {
+	color: white;
+	position:absolute;
+	right: 10%;
+	top: 4%;
+}
+
+#Historique {
+    background-color: rgb(236, 21, 21);
+    margin-left: 100px;
+    margin-right: 100px;
+    margin-top: 50px;
+    height: 40vh; 
+    overflow-y: auto; 
+    border: 2px solid black;
+    border-radius: 5px;
+    scrollbar-width: none;
+}
+
+#Historique .title {
+    border: 1px solid black;
+    border-radius: 3px;
+    font-size: 24px;
+    padding: 10px;
+    text-align: center;
+    background-color: rgb(236, 21, 21); 
+    position: sticky; 
+    top: 0;
+    z-index: 1;
+}
+
+#Historique .answer{
+	display: flex;
+	flex-direction: row;
+}
+
+#Historique .answer div{
+	border:1px solid black;
+	text-align: center;
+	flex: 1;
+    padding: 10px;
+
+}

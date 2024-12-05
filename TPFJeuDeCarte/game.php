@@ -83,7 +83,7 @@
                 <div class="profile-img"></div>
 
                 <div class=name>
-                    <p> <?php echo $_SESSION["username"] ?> </p>
+                    <p> <?php echo $_SESSION["username"] ?> <!--localStorage.getItem('username'); --> </p> 
                 </div>
 
                 <div class=classe></div>
@@ -117,6 +117,9 @@
             </div>
 
             <div id="info-right">
+
+                <div id="Turn"></div>
+
             
                 <!-- <div id="next-turn">Finir le tour</div> -->
                 <div id="next-turn">
@@ -139,7 +142,6 @@
 
 
 
-    <div id="Turn"></div>
 
 </div>
 

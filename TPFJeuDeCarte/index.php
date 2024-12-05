@@ -20,7 +20,7 @@
 		<div id="pourcentage"> <p> Win rate : <?=  $data["winRate"] ?> % </p> </div>
 		<div id="Historique">
 			<div id="historiqueHeader">
-				<div class="title"> <h3>Hisorique</h3></div>
+				<div class="title"> <h3>Historique</h3></div>
 			</div>
 
 			<?php

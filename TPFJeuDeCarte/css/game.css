@@ -1,0 +1,269 @@
+#field {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100vh;
+    background-position: center;
+    background-image: url('../images/ideeInGameBackground.jpg');
+    background-repeat: no-repeat;
+    background-size: cover;
+    overflow: hidden;
+    font-family: 'Regular';
+}
+
+#ennemy-HUD, #myInfo {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    color: white;
+    padding: 1rem;
+    flex-wrap: wrap;
+}
+
+#ennemy-HUD {
+    height: 15%;
+}
+
+#myInfo {
+    height: 20%;
+}
+
+#myInfo .info, #ennemy-HUD .info {
+    width: 100%;
+    height: 100%;
+    display: flex;
+	justify-content: space-around;
+    flex-direction:row;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+.nameAndClass{
+    height: 100%;
+	align-items: flex-start;
+	flex-direction: column;
+	justify-content: center;
+	text-align: center;
+    font-size: 1.8vh;
+}
+
+.nameAndClass div{
+	margin: 5px;
+}
+
+.hpAndMana {
+    display: flex;
+    flex-direction: column;
+	width: 10%;
+}
+
+.bar-container {
+    display: flex;
+    align-items: center;
+    margin-top: 0.5rem;
+    width: 100%;
+}
+
+.bar-hp-contain, .bar-mana-contain{
+	flex: 1;
+	width: 100%;
+	height: 0.5rem;
+	background-color: #521a1a;
+	border-radius: 5px;
+	overflow: hidden;
+	margin-top:5px ;
+	margin-right: 0.5rem;
+}
+
+.point-mana{
+	color: rgb(250, 49, 233)
+}
+
+.bar-hp{
+	width: 100%;
+	height: 100%;
+	background-color: white;
+	transition: width 0.3 ease;
+}
+
+.bar-mana{
+	width: 100%;
+	height: 100%;
+	background-color: rgb(250, 49, 233);
+	transition: width 0.3 ease;
+}
+
+.point-mana, .point-pv{
+	white-space: nowrap;
+}
+
+#battle {
+	flex: 70%;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	align-items: center;
+	background-color: rgba(207, 24, 24, 0.9) 
+}
+
+#ennemy-board, #myBoard {
+	display: flex;
+	height: 50%;
+	justify-content: center;
+    flex-wrap: wrap;
+
+}
+
+#ennemy-board .carte, #myBoard .carte{
+	/* height: 65%; */
+    
+    width: 6vw;
+	height: 19vh;
+
+}
+
+.profile-img{
+	width: 4vw;
+	height: 8vh;
+	background-repeat: no-repeat;
+	background-size:cover;
+	border-radius: 50%;
+	border: 2px solid white;
+}
+
+.myHand {
+	display: flex;
+	height: 100%;
+}
+
+.carte {
+	background-color: #ffff;
+	border: 1px solid #ccc;
+	/* padding: 10px; */
+	margin: 5px;
+	border-radius: 8px;
+	width: 6vw;
+	height: 19vh;	
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	transition: transform 0.2 ease;
+
+	background-image: url('../images/Cartes/carte-1.png');
+	background-repeat: no-repeat;
+	background-size:100% 100%;
+}
+
+.carte .cout{
+	font-family:Arial, Helvetica, serif;
+	font-size: clamp(2px, 2vh, 2vw);
+	font-weight: 700;
+	text-shadow: 1px 1px white;
+	color: rgb(250, 49, 233);
+	-webkit-text-stroke: 0.3px black;
+	margin: 5px;
+	align-self: flex-start;
+}
+
+.carte .effet{
+	font-family:Arial, Helvetica, sans-serif;
+	font-size: 0.8vh;
+	font-family:Arial, Helvetica, sans-serif;
+	color: black;
+    position: relative;
+    top: 25%; /* Ajustez cette valeur pour la position verticale */
+    margin-left: 10px;
+    text-align: left;
+}
+
+.carte .infoCarte{
+	display: flex;
+	color: white;
+	font-family:Arial, Helvetica, sans-serif;
+	align-items: center;
+	margin: 5px;
+	justify-content: flex-start;
+
+}
+
+.carte:hover{
+	transform: scale(1.5) translateY(-20px);
+}
+
+.infoCarte p{
+	font-family:Arial, Helvetica, sans-serif;
+	font-size: 1.5vh;
+	margin: 0 3px;
+
+}
+
+.infoCarte .carteAttack{
+	color: red;
+}
+
+.selected {
+	outline: 2px solid yellow;
+	box-shadow: 0 0 10px yellow;
+}
+
+.loading-screen {
+	position: fixed;
+	/* right: 0;
+	bottom: 0; */
+	min-width: 100%;
+	min-height: 100%;
+	background-color: black;
+	display: flex;
+	justify-content: flex-end;
+	align-items: flex-end;
+
+}
+
+.loading-screen img{
+	position: fixed;
+	width: 600px;
+	height: auto;
+}
+
+#Turn {
+	color: white;
+	font-size: 2vh;
+    text-align: center;
+}
+
+#next-turn, #surrender, #power{
+	width: 15vw;
+	height: 7vh;
+	background-image: url('../images/idee/bulle.png');
+	background-repeat: no-repeat;
+	background-size:contain;
+	color: white;
+	transition: transform 0.2 ease;
+
+}
+#next-turn p, #surrender p, #power p{
+	padding: 7%;
+	padding-left: 20%;
+    font-size: 1.7vh;
+}
+
+#next-turn:hover, #surrender:hover, #power:hover{
+	transform: scale(1.1);
+}
+
+.cart-desactiver{
+	opacity: 0.5;
+}
+
+#popup-message{
+	position: fixed;
+	background-color: white;
+	padding: 10px;
+	border-radius: 5px;
+	font-size: 18px;
+	font-weight: bold;
+	z-index: 10;
+	opacity: 0;
+	transition: opacity 0.3s ease-in-out;
+}

@@ -30,6 +30,7 @@
 
 					if(empty($_SESSION["username"])) {
 						$_SESSION["username"] = $data["username"];
+						//localStorage.setItem('username', $data["username"]);
 					}
 
 					$_SESSION["visibility"] = CommonAction::$VISIBILITY_MEMBER;

@@ -148,8 +148,10 @@ const state = () => {
     })
     .then(response => response.json())
     .then(data => {
+        console.log(data);
         const laodingScreen = document.querySelector('.loading-screen')
         if(typeof data !== "string") {
+            
 
             ennemyName = data.opponent.username;
 
@@ -168,7 +170,8 @@ const state = () => {
                 createNewCard(data.board, '#myBoard');
             }
             
-            document.getElementById('Turn').textContent = 'ton tour : ' + data.yourTurn;
+            document.getElementById('Turn').textContent = 'Temps restant : ' + data.remainingTurnTime
+            ;
             const myBoard = document.querySelector("#myBoard");
             const myInfo = document.querySelector("#myInfo");
 
@@ -183,7 +186,6 @@ const state = () => {
 
         } else if(data == "LAST_GAME_WON" || data == "LAST_GAME_LOST"){
             if(ennemyName != null){
-                console.log("1");
                 setHistorique(ennemyName, data);
                 ennemyName = null;
             }
@@ -193,7 +195,7 @@ const state = () => {
             }, 2000);
         } 
 
-        setTimeout(state, 3000); // Attendre 1 seconde avant de relancer l’appel
+        setTimeout(state, 1000); // Attendre 1 seconde avant de relancer l’appel
     });
 
 };
@@ -336,9 +338,7 @@ window.addEventListener("load", () => {
         }
     }; 
 
-    //faire afficher un bulle de dialogue au debut du fight
-    //terminer la bd creer une bd pour l'historique et rajouter un porcentage de win (pas dans la bd)
-    // faire un ecran de win et de lose
+    //faire un ecran de win et de lose
 
 });
 

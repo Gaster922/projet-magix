@@ -11,7 +11,7 @@
 
         protected function executeAction() {
             
-            $username = $_SESSION["username"];
+            $username = $_SESSION["username"] /*localStorage.getItem('username');*/;
             $ennemy = $_POST["ennemy"];
 
             if($_POST["type"] == "LAST_GAME_WON"){

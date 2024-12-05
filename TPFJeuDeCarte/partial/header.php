@@ -3,6 +3,11 @@
 <html lang="fr">
     <head>
         <link href="css/global.css" rel="stylesheet" />
+		<link href="css/login.css" rel="stylesheet" />
+		<link href="css/index.css" rel="stylesheet" />
+		<link href="css/game.css" rel="stylesheet" />
+
+
 		<title>Jeu De Cartes</title>
 		<meta charset="utf-8" />
     </head>
